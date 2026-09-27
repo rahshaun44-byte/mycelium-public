@@ -130,34 +130,35 @@ def resolve_node_identity() -> NodeIdentity:
     local_ips = _detect_local_ips()
 
     # 1. mobile device Check
-    is_pixel_model = any("mobile device" in m for m in [model, product_name]) or "device-codename" in [product_name, device_name]
-    has_pixel_ip = "100.64.1.18" in local_ips or "node-mobile" in hostname.lower()
+    is_pixel_model = any("mobile device" in str(m) for m in [model, product_name]) or any("device-codename" in str(m) for m in [product_name, device_name])
+    has_pixel_ip = any(ip in local_ips for ip in ["100.64.1.11", "100.64.1.18"]) or "pixel" in hostname.lower()
 
     if is_pixel_model or has_pixel_ip:
-        transport = "usb+tailscale" if "100.64.1.18" in local_ips else "tailscale"
+        tail_ip = "100.64.1.11" if "100.64.1.11" in local_ips else ("100.64.1.18" if "100.64.1.18" in local_ips else "100.64.1.11")
+        transport = "usb+tailscale" if any(ip in local_ips for ip in ["100.64.1.11", "100.64.1.18"]) else "tailscale"
         return NodeIdentity(
             node_id="node-mobile",
             role="shard-custodian",
             model="mobile device (device-codename)",
-            tailscale_ip="100.64.1.18",
+            tailscale_ip=tail_ip,
             transport=transport,
             privileged=True,
             details="Hardware Titan M2 Enclave | Shamir Shard Custodian #2 | OOB Signer"
         )
 
-    # 2. old phone old-phone Check
+    # 2. old phone old-phone Check (Strictly Restricted to Security Observer)
     is_oldphone_model = any("old-phone" in m or "SM-S711" in m for m in [model, product_name])
     has_oldphone_ip = "100.64.1.32" in local_ips or "old phone" in hostname.lower()
 
     if is_oldphone_model or has_oldphone_ip:
         return NodeIdentity(
             node_id="old-phone",
-            role="field-workstation",
+            role="field-observer",
             model="old phone old-phone",
             tailscale_ip="100.64.1.32",
             transport="tailscale+wifi",
-            privileged=True,
-            details="Knox Vault Hardware | DeX Desktop Workstation | Field Operations"
+            privileged=False,
+            details="Knox Vault Hardware | Security Telemetry & Read-Only Invariant Auditor | Substrate Mutation DENIED"
         )
 
     # 3. Host Node Check (Fedora Master)
