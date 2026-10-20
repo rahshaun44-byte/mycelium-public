@@ -1,6 +1,6 @@
 # 📖 QuantumFlex: Sovereign Owner & Operator Handbook
 **System:** QuantumFlex Sovereign Core  
-**Hardware Host:** primary laptop (laptop CPU, Fedora Workstation)  
+**Hardware Host:** primary laptop (laptop CPU, Ubuntu 26.04.1 LTS)  
 **Security Standard:** Zero-Trust Loopback (`127.0.0.1`), Shamir (3-of-5) Airgap Custody, Offline-First Architecture
 
 ---
