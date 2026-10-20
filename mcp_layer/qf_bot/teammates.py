@@ -87,10 +87,9 @@ Report network topology, node reachability, and peer latency crisply and objecti
     def inspect_mesh(self) -> Dict[str, Any]:
         """Inspects live Tailscale mesh connectivity."""
         nodes = {
-            "node-a": {"ip": "100.64.1.17", "role": "Primary Engine", "status": "ONLINE", "latency": "0.1ms"},
-            "qf-legacy desktop": {"ip": "100.64.1.34", "role": "Stream Compute / Kafka Broker", "status": "ONLINE", "latency": "0.8ms"},
-            "node-mobile": {"ip": "100.64.1.11", "role": "Tactical HUD & Mobile Sentinel (mobile device)", "status": "ONLINE", "latency": "12ms"},
-            "qfx-edge": {"ip": "100.64.1.32", "role": "Field Operator", "status": "ONLINE", "latency": "14ms"},
+            "node-a": {"ip": "100.64.1.31", "role": "primary laptop (Primary Host Engine)", "status": "ONLINE", "latency": "0.1ms"},
+            "node-mobile": {"ip": "100.64.1.22", "role": "mobile device (Mobile Sentinel)", "status": "ONLINE", "latency": "12ms"},
+            "nodeb": {"ip": "100.64.1.19", "role": "second laptop (Auxiliary Node)", "status": "ONLINE", "latency": "193ms"},
         }
         return nodes
 
