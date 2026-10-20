@@ -1240,7 +1240,7 @@ if (!hostNode) {
     hostNode = window.location.origin;
   } else {
     // Inside Capacitor (https://localhost) or standalone file on mobile device
-    hostNode = 'https://fedora.example-tailnet.ts.net';
+    hostNode = 'https://node-a.example-tailnet.ts.net';
   }
 }
 
@@ -1251,9 +1251,9 @@ function updateHostDisplay(url) {
 
 async function autoDetectBestHost() {
   const candidateHosts = [
-    'https://fedora.example-tailnet.ts.net',
+    'https://node-a.example-tailnet.ts.net',
     'http://127.0.0.1:9000',
-    'http://100.64.1.17:9000'
+    'http://100.64.1.31:9001'
   ];
 
   try {
