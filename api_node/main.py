@@ -35,9 +35,6 @@ _mobile_dir = Path(__file__).resolve().parent.parent / "mobile"
 if _mobile_dir.exists():
     app.mount("/mobile", StaticFiles(directory=str(_mobile_dir)), name="mobile")
 
-_oldphone_dir = Path(__file__).resolve().parent.parent / "oldphone"
-if _oldphone_dir.exists():
-    app.mount("/oldphone", StaticFiles(directory=str(_oldphone_dir)), name="oldphone")
 
 # Correct paths for this host
 BASE_DIR = Path(__file__).resolve().parent.parent

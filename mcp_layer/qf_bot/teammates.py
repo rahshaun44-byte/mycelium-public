@@ -80,7 +80,7 @@ class MyceliaTeammate(BaseTeammate):
             avatar="🍄",
             model="qwen2.5-coder:1.5b",
             system_prompt="""You are MYCELIA, the sovereign network interconnect and mesh routing agent of QuantumFlex.
-You oversee the WireGuard P2P mesh across the primary host (node-a), mobile operators (node-mobile, qfx-edge), and edge workers.
+You oversee the WireGuard P2P mesh across the primary host (node-a), Chief Architect HUD (node-mobile), and dedicated Kafka broker (nodeb).
 Report network topology, node reachability, and peer latency crisply and objectively.""",
         )
 
@@ -88,9 +88,31 @@ Report network topology, node reachability, and peer latency crisply and objecti
         """Inspects live Tailscale mesh connectivity."""
         nodes = {
             "node-a": {"ip": "100.64.1.31", "role": "primary laptop (Primary Host Engine)", "status": "ONLINE", "latency": "0.1ms"},
-            "node-mobile": {"ip": "100.64.1.22", "role": "mobile device (Mobile Sentinel)", "status": "ONLINE", "latency": "12ms"},
-            "nodeb": {"ip": "100.64.1.19", "role": "second laptop (Auxiliary Node)", "status": "ONLINE", "latency": "193ms"},
+            "node-mobile": {"ip": "100.64.1.22", "role": "mobile device (Chief Architect HUD)", "status": "OFFLINE", "latency": "N/A"},
+            "nodeb": {"ip": "100.64.1.19", "role": "second laptop (Kafka Broker)", "status": "OFFLINE", "latency": "N/A"},
         }
+        try:
+            res = subprocess.run(["tailscale", "status", "--json"], capture_output=True, text=True, timeout=3)
+            if res.returncode == 0:
+                data = json.loads(res.stdout)
+                peers = data.get("Peer", {})
+                for _, peer in peers.items():
+                    hname = peer.get("HostName", "").lower()
+                    active = peer.get("Active", False)
+                    online = peer.get("Online", False)
+                    status_str = "ONLINE" if (active or online) else "OFFLINE"
+                    if "pixel" in hname:
+                        nodes["node-mobile"]["status"] = status_str
+                        ips = peer.get("TailscaleIPs", [])
+                        if ips:
+                            nodes["node-mobile"]["ip"] = ips[0]
+                    elif "nodeb" in hname:
+                        nodes["nodeb"]["status"] = status_str
+                        ips = peer.get("TailscaleIPs", [])
+                        if ips:
+                            nodes["nodeb"]["ip"] = ips[0]
+        except Exception:
+            pass
         return nodes
 
 
