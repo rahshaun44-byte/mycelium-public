@@ -706,7 +706,7 @@ Append-only authoritative directive from Chief Architect Rocky. Formally rectifi
 #### 19.11.2 Hardware Topology & Zero-Fabrication Ground Truth
 The QuantumFlex substrate topology consists strictly of the **three verified real nodes** below. Live Tailscale data is the single source of truth:
 1. **`node-a` (`node-a`)**: `100.64.1.31` (Ubuntu 26.04.1 LTS, Pluton TPM 2.0) — Primary Host Engine & Orchestrator.
-2. **`node-mobile` (`node-mobile`)**: `100.64.1.22` (Android, Titan M2 StrongBox hardware key `qf-operator-key`) — Chief Architect HUD.
+2. **`node-mobile` (`node-mobile` / `node-mobile`)**: `100.64.1.16` (Android, Titan M2 StrongBox hardware key `qf-operator-key`) — Chief Architect HUD (rotated from legacy `100.64.1.22`).
 3. **`nodeb`**: `100.64.1.19` (second laptop) — Dedicated Apache Kafka Broker & Event Streaming Node (ports 9092, 8090).
 
 #### 19.11.3 Formal Retractions & Exclusions
@@ -744,3 +744,9 @@ Append-only directive from Chief Architect Rocky.
   1. Circle USDC smart contract settlement (`QuantumFlexUSDCSettler.sol`, 6-decimal precision invariant: `1 USDC = 1_000_000n`, `evm_version = "paris"`).
   2. Concrete post-quantum cryptographic primitives (NIST FIPS 203 ML-KEM, FrodoKEM-976, RFC 7748 Curve25519, F* formally verified core).
   3. Real local hardware topology (`node-a`, `node-mobile`, `nodeb`) under zero cloud spend ($0.00).
+
+### 19.13 Mobile Mesh Ground Truth: mobile device IP Rotation (2026-10-22, Chief Architect Rocky / Antigravity)
+
+Authoritative update from Chief Architect Rocky:
+- **Tailscale Active Peer Address:** The active Tailscale mesh address for `node-mobile` (`node-mobile`) is updated to **`100.64.1.16`** (superseding legacy registration `100.64.1.22`).
+- **Telemetry & MCP Propagation:** Updated `bot_server.py`, `teammates.py`, `docs/tailscale_acl_policy.hujson`, `docs/tailscale_acl_policy.json`, and `docs/laptopb_G6_NODE1_HANDOFF.md` to reflect `100.64.1.16`. Added deduplication to ensure live peer entries (`node-mobile` online) supersede stale inactive records.

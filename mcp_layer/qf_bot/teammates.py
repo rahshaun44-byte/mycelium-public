@@ -88,7 +88,7 @@ Report network topology, node reachability, and peer latency crisply and objecti
         """Inspects live Tailscale mesh connectivity."""
         nodes = {
             "node-a": {"ip": "100.64.1.31", "role": "primary laptop (Primary Host Engine)", "status": "ONLINE", "latency": "0.1ms"},
-            "node-mobile": {"ip": "100.64.1.22", "role": "mobile device (Chief Architect HUD)", "status": "OFFLINE", "latency": "N/A"},
+            "node-mobile": {"ip": "100.64.1.16", "role": "mobile device (Chief Architect HUD)", "status": "OFFLINE", "latency": "N/A"},
             "nodeb": {"ip": "100.64.1.19", "role": "second laptop (Kafka Broker)", "status": "OFFLINE", "latency": "N/A"},
         }
         try:
@@ -102,10 +102,12 @@ Report network topology, node reachability, and peer latency crisply and objecti
                     online = peer.get("Online", False)
                     status_str = "ONLINE" if (active or online) else "OFFLINE"
                     if "pixel" in hname:
-                        nodes["node-mobile"]["status"] = status_str
-                        ips = peer.get("TailscaleIPs", [])
-                        if ips:
-                            nodes["node-mobile"]["ip"] = ips[0]
+                        # Prioritize active/online peer registration
+                        if (active or online) or nodes["node-mobile"]["status"] != "ONLINE":
+                            nodes["node-mobile"]["status"] = status_str
+                            ips = peer.get("TailscaleIPs", [])
+                            if ips:
+                                nodes["node-mobile"]["ip"] = ips[0]
                     elif "nodeb" in hname:
                         nodes["nodeb"]["status"] = status_str
                         ips = peer.get("TailscaleIPs", [])
