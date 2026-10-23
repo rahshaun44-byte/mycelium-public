@@ -7,7 +7,7 @@ description: >-
 
 # QuantumFlex Mobile Mesh & Edge Provisioning Playbook
 
-This skill provides procedures for deploying, synchronizing, and operating QuantumFlex mobile nodes (mobile device and old phone old-phone) across ADB and the encrypted Tailscale mesh.
+This skill provides procedures for deploying, synchronizing, and operating QuantumFlex mobile nodes (mobile device) across ADB and the encrypted Tailscale mesh.
 
 ---
 
@@ -16,7 +16,6 @@ This skill provides procedures for deploying, synchronizing, and operating Quant
 | Device Identifier | Hardware Model | Connection Modes | Primary Role |
 |---|---|---|---|
 | `pixel11pro` | mobile device | ADB USB / Wi-Fi, Tailnet | Primary Operator Tactical HUD & Mobile Sentinel |
-| `oldphone` | old phone old-phone | ADB USB / Wi-Fi, Tailnet | Secondary Redundant Witness & Telemetry Observer |
 
 ---
 
