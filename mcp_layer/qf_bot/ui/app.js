@@ -139,7 +139,7 @@ function applyDevicePermissions(roleData) {
       btnRunCmd.style.opacity = '1';
     }
   } else {
-    // Non-pixel mobile device (e.g. old phone old-phone or untrusted mobile phone)
+    // Non-pixel mobile device (untrusted mobile phone)
     isChiefArchitectPixel = false;
     const modelName = roleData.model ? roleData.model : 'OBSERVER NODE';
     if (brandTag) brandTag.textContent = modelName.toUpperCase();

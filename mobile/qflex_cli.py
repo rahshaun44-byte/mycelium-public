@@ -5,7 +5,7 @@ QuantumFlex Unified Mobile Operator CLI (qf)
 Unified, zero-dependency mobile command plane for QuantumFlex:
 - Role-aware execution:
     * mobile device  (device-codename)       -> CUSTODY ROLE (Titan M2, Shamir shard, OOB signer)
-    * old phone old-phone (field-work)    -> OPERATIONS ROLE (Knox Vault, DeX, Cockpit)
+    * second laptop (nodeb)             -> EVENT STREAMING & KAFKA BROKER ROLE
     * Unknown Device                        -> OBSERVER ROLE (Read-only, Privileged Actions DENIED)
 - Authenticated host handshake over Tailscale / LAN
 - Observational lens for QF-A5 provenance & QF-A6 runtime admission evidence
@@ -146,28 +146,13 @@ def resolve_node_identity() -> NodeIdentity:
             details="Hardware Titan M2 Enclave | Shamir Shard Custodian #2 | OOB Signer"
         )
 
-    # 2. old phone old-phone Check (Strictly Restricted to Security Observer)
-    is_oldphone_model = any("old-phone" in m or "SM-S711" in m for m in [model, product_name])
-    has_oldphone_ip = "100.64.1.32" in local_ips or "old phone" in hostname.lower()
-
-    if is_oldphone_model or has_oldphone_ip:
-        return NodeIdentity(
-            node_id="old-phone",
-            role="field-observer",
-            model="old phone old-phone",
-            tailscale_ip="100.64.1.32",
-            transport="tailscale+wifi",
-            privileged=False,
-            details="Knox Vault Hardware | Security Telemetry & Read-Only Invariant Auditor | Substrate Mutation DENIED"
-        )
-
-    # 3. Host Node Check (Fedora Master)
-    if hostname == "fedora" or "100.64.1.17" in local_ips or os.environ.get("USER") == "quant":
+    # 2. Host Node Check (node-a)
+    if hostname in ("fedora", "node-a") or "100.64.1.31" in local_ips or "100.64.1.17" in local_ips or os.environ.get("USER") == "quant":
         return NodeIdentity(
             node_id="node-a",
             role="master-engine",
-            model="primary laptop (Fedora 44)",
-            tailscale_ip="100.64.1.17",
+            model="primary laptop (Ubuntu 26.04.1 LTS)",
+            tailscale_ip="100.64.1.31",
             transport="loopback+mesh",
             privileged=True,
             details="Primary PQC Engine | Cryptographic Admission Anchor"
