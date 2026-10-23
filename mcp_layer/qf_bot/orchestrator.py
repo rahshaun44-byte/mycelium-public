@@ -5,7 +5,7 @@ Quantum Flex Swarm Orchestrator (The Four Agents)
 Multi-agent tactical router & thread orchestrator:
 - Agents: MYCELIA, SENTINEL, ARIA, ATHENA
 - Zero-backpressure /hardstop execution (inspects variables, queues 0 tasks)
-- Live mesh topology reporting (node-a, node-mobile, qfx-edge, lyceum-peer)
+- Live mesh topology reporting (node-a, node-mobile, nodeb)
 - Read-only observation ledger for Lyceum consultations
 - Grounded in verified live telemetry & Athena vector memory
 """
