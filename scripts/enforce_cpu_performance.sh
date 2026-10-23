@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # QuantumFlex: Permanent CPU Performance Governor Enforcer
-# Hardware: laptop CPU (Zen 5/4, 8C/16T) on Fedora Linux
+# Hardware: laptop CPU (6C/12T) on Ubuntu 26.04.1 LTS
 set -euo pipefail
 
 echo "============================================================"

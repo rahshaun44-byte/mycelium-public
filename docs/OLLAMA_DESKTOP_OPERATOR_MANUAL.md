@@ -208,7 +208,7 @@ tcp   LISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*
 
 ### 3. Tailscale Serve Mesh Forwarding
 When remote mobile operators (e.g. mobile device) need to chat with the local AI swarm, they connect through **Tailscale Serve** over encrypted WireGuard:
-* Phone queries: `https://fedora.example-tailnet.ts.net/api/chat`
+* Phone queries: `https://node-a.example-tailnet.ts.net/api/chat`
 * Tailscale Serve terminates mutual TLS and proxies internally to `http://127.0.0.1:9000`.
 * The Ollama port (`11434`) remains strictly inaccessible to the network.
 
