@@ -25,7 +25,7 @@ be read as separate systems that happen to share a Postgres instance:
 |---|---|---|---|---|
 | `node-a` (`node-a`) | primary laptop, laptop CPU, 14 GiB, Ubuntu 26.04.1 LTS, kernel 7.0.0-38, Pluton TPM 2.0, no LUKS | `100.64.1.31` | `192.168.100.15` | Host engine, share 1 |
 | `node-mobile` (`node-mobile`) | mobile device, Titan M2 | `100.64.1.16` | DHCP | HUD / OOB signer, share 5 |
-| `nodeb` | second laptop, laptop CPU, 7.4 GiB, Debian 13, kernel 6.12 | `100.64.1.19` | `192.168.100.13` | Kafka `cp-kafka:7.6.0` on `:9092`, UI `:8090`; share 2 |
+| `nodeb` | second laptop, laptop CPU, 7.4 GiB, OS lost/wiped | `100.64.1.19` | `192.168.100.13` | RETIRED (Standby pending OS reinstall); telemetry spooling split to laptop/phone; Share 2 inactive |
 
 Tailnet `example-tailnet.ts.net`. A stale `node-mobile` node (`100.64.1.22`) is still registered, offline.
 The old-phone (stolen) and the legacy desktop are not QuantumFlex nodes.

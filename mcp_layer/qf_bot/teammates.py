@@ -80,16 +80,16 @@ class MyceliaTeammate(BaseTeammate):
             avatar="🍄",
             model="qwen2.5-coder:1.5b",
             system_prompt="""You are MYCELIA, the sovereign network interconnect and mesh routing agent of QuantumFlex.
-You oversee the WireGuard P2P mesh across the primary host (node-a), Chief Architect HUD (node-mobile), and dedicated Kafka broker (nodeb).
+You oversee the WireGuard P2P mesh across the primary host (node-a) and Chief Architect HUD (node-mobile). Node nodeb (second laptop) is retired on standby pending OS reinstallation; its event spooling duties have been reallocated to laptop and phone.
 Report network topology, node reachability, and peer latency crisply and objectively.""",
         )
 
     def inspect_mesh(self) -> Dict[str, Any]:
         """Inspects live Tailscale mesh connectivity."""
         nodes = {
-            "node-a": {"ip": "100.64.1.31", "role": "primary laptop (Primary Host Engine)", "status": "ONLINE", "latency": "0.1ms"},
+            "node-a": {"ip": "100.64.1.31", "role": "primary laptop (Primary Host Engine & Local Spooler)", "status": "ONLINE", "latency": "0.1ms"},
             "node-mobile": {"ip": "100.64.1.16", "role": "mobile device (Chief Architect HUD)", "status": "OFFLINE", "latency": "N/A"},
-            "nodeb": {"ip": "100.64.1.19", "role": "second laptop (Kafka Broker)", "status": "OFFLINE", "latency": "N/A"},
+            "nodeb": {"ip": "100.64.1.19", "role": "second laptop (RETIRED - Pending OS Reinstall)", "status": "RETIRED_MAINTENANCE", "latency": "N/A"},
         }
         try:
             res = subprocess.run(["tailscale", "status", "--json"], capture_output=True, text=True, timeout=3)
@@ -109,7 +109,7 @@ Report network topology, node reachability, and peer latency crisply and objecti
                             if ips:
                                 nodes["node-mobile"]["ip"] = ips[0]
                     elif "nodeb" in hname:
-                        nodes["nodeb"]["status"] = status_str
+                        nodes["nodeb"]["status"] = "RETIRED_MAINTENANCE"
                         ips = peer.get("TailscaleIPs", [])
                         if ips:
                             nodes["nodeb"]["ip"] = ips[0]
