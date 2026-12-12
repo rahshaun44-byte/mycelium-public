@@ -1,79 +1,40 @@
-# Mycelium — QuantumFlex Engine, Coordination Architecture & pqc-immune-daemon
+# Mycelium: QuantumFlex research prototype
 
 [![License](https://img.shields.io/badge/License-Apache_2.0_|_MIT-blue.svg)](LICENSE)
-[![NLnet](https://img.shields.io/badge/NLnet_Restack_Fund-application_pending-lightgrey.svg)](docs/audits/2026-10-31-nlnet-submission-2026-11-4af.txt)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
-[![Open Policy Agent](https://img.shields.io/badge/OPA-Rego_Policies_Passing-brightgreen.svg)](sentinel/policies/)
 
-> **Status:** Open-source research prototype published for study, peer review, and public-good development under the **NLnet Foundation / NGI Zero Restack Fund** (Grant Application `2026-11-4af`). All experimental post-quantum key establishment modules (legacy hand-written FrodoKEM-976) are quarantined. Canonical cryptographic runtime definitions reside in the `quantumflex` package (not yet public). See [`STATUS.md`](STATUS.md) and [`HANDOFF.md`](HANDOFF.md).
+> **Status:** research prototype, published for study. This is an R&D baseline, **not a security
+> release**. The following properties are **not demonstrated** and should not be assumed: ledger
+> authentication, end-to-end post-quantum communication, peer hardware attestation, and
+> zero-knowledge commitments. Nothing here is offered as production software. The canonical
+> cryptographic runtime package (`quantumflex`) is not public. The legacy hand-written FrodoKEM-976
+> modules are quarantined and unused.
 
----
+Mycelium is the public copy of a single-host security and telemetry lab: a crypto-agility daemon,
+Open Policy Agent (OPA) policy checks, a C++ evidence engine and signed release provenance. Each
+component below is described by what it does and how far it has been checked, nothing more.
 
-## NLnet grant application (`2026-11-4af`, pending)
-
-### `pqc-immune-daemon`: Post-Quantum Edge Security Membrane with a Formally Verified Decision Core
-
-Edge Linux systems, decentralized nodes, and civic infrastructure face two urgent threats: **Harvest Now, Decrypt Later (HNDL)** quantum cryptanalysis and **Time-of-Check to Time-of-Use (TOCTOU)** binary substitution attacks. 
-
-This repository hosts **Mycelium** and the **`pqc-immune-daemon`** project, an open-source, zero-cloud security architecture delivering:
-
-1. **Formally Verified Decision Core**: Low* / F* 2026.09 formal specification with automated C11 extraction via KaRaMeL and a differential test harness that checks the F* model, the KaRaMeL extraction and the C reference agree (10,670 checks, zero divergence as of 2026-11-23). Differential testing checks agreement; it is not itself a proof.
-2. **Descriptor-Bound Loader (`pqc-exec-bound`)**: Linux kernel-sealed execution using `memfd_create()`, write-sealing (`F_SEAL_WRITE | F_SEAL_SEAL`), and `fexecve()` to mathematically eliminate TOCTOU disk substitution races.
-3. **In-Process OPA WebAssembly Membrane**: Sub-millisecond ($<0.50\text{ms}$) declarative policy enforcement running entirely in-process without exposed network sockets.
-4. **Automated Cryptographic Inventory (CBOM) & SLSA v1.0 Provenance**: Standalone CycloneDX 1.6 Cryptographic Bill of Materials mapping NIST post-quantum algorithm levels (FIPS 203 / 204 / 205).
-
-### Proposed milestones, as submitted in the application (€40,000 / 20 weeks)
-
-| Milestone | Deliverable | Effort | Description | Acceptance Criteria |
-| :--- | :--- | :--- | :--- | :--- |
-| **Milestone 1** | Formally Verified Decision Core & C11 Extraction | 6 Weeks (~120h) | Formal state machine in F* 2026.09 (`ACTIVE`, `QUARANTINE`, `RECOVERY`, `COLLAPSED`), KaRaMeL extraction to zero-dependency C11 (`pqc_core.c` / `pqc_core.h`), differential test harness. | CI passes in isolated container; F* verification succeeds with 0 admitted axioms; 10,000+ differential vectors pass without divergence. |
-| **Milestone 2** | Descriptor-Bound `fexecve` Runtime Loader | 6 Weeks (~120h) | Standalone binary (`pqc-exec-bound`) implementing anonymous memory sealing (`memfd_create` + `F_SEAL_WRITE`) and `fexecve` execution with hybrid signature validation. | Multi-threaded race test harness achieves 0 successful binary substitution exploits across 1,000 concurrent race test runs. |
-| **Milestone 3** | In-Process OPA WebAssembly Policy Membrane | 5 Weeks (~100h) | Embedded WebAssembly runtime executing compiled OPA Rego policies in-process; 3-state self-healing circuit breaker with crypto-agility fallbacks. | Benchmarks demonstrate average policy evaluation latency $< 0.50\text{ms}$; 65+ boundary test cases pass cleanly. |
-| **Milestone 4** | CycloneDX 1.6 CBOM, SLSA Provenance & Packaging | 3 Weeks (~60h) | Automated CBOM generator, signed SLSA v1.0 Level 3 build provenance attestation, standalone offline verification tool, and packaging (.deb, apk, OCI). | Bit-for-bit reproducible builds verified; clean pass on 10-vector tamper matrix; independent offline verification verified. |
-
-Full application dossier and submission receipts:
-- [NLnet Grant Application Proposal (PDF)](NLNET_PROPOSAL_ATTACHMENT.pdf)
-- [Official Submission Receipt `2026-11-4af`](docs/audits/2026-10-31-nlnet-submission-2026-11-4af.txt)
+My current project is [Deadstop](https://github.com/rahshaun44-byte/deadstop), which grew out of
+this lab: it blocks AI agent tool calls your policy doesn't allow, before they run.
 
 ---
 
-## Quickstart & Verification (Reviewers & Contributors)
+## Components
 
-This repository requires **$0.00 cloud spend** and zero proprietary dependencies to build and verify.
-
-### 1. Run the regression suite
-
-```bash
-# Set up virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-# Run the complete test suite
-pytest -q
-```
-
-### 2. Verify Open Policy Agent (OPA) Security Policies
-
-```bash
-# Verify supervisor and membrane health policies
-opa test pqc-immune-daemon/ -v
-
-# Verify kernel gatekeeper, bootgate, and universal reserve policies
-opa test sentinel/policies/ -v
-```
-
-### 3. Generate Cryptographic Bill of Materials (CBOM)
-
-```bash
-# Run the automated compliance and inventory auditor
-python3 tools/qf_audit.py .
-```
-Outputs CycloneDX v1.5/1.6 CBOM and OPA compliance verdict in `qf-audit-output/`.
-
----
-
-## Architectural Components
+- **`pqc-immune-daemon/`**: Python supervisor prototype with a 3-state circuit breaker (`ACTIVE`,
+  `QUARANTINE`, `RECOVERY`). It sends a snapshot of the configured algorithm to OPA and, on a
+  failing verdict, switches the provider configuration to a fallback.
+- **`formal/`**: an F* model of the decision core's state machine (`QuantumFlex_Core.fst`). F*
+  checks that model; it says nothing about the rest of the system. A differential harness
+  compares the F* model, its KaRaMeL C extraction and a C reference (10,670 checks agreed as of
+  2026-11-23). Agreement between implementations is a test result, not a proof.
+- **`src/core/` (C++20 evidence engine)**: a single-threaded mTLS IPC server with QFXK framing.
+  The framed channel offers an ML-KEM-768 exchange (OpenSSL) with an HMAC-SHA256 confirmation;
+  a failed exchange is answered with a reject frame (`0x7F`).
+- **`sentinel/policies/`**: OPA Rego policies for algorithm selection and fail-closed isolation.
+  Some rules describe attestation inputs; peer hardware attestation is not demonstrated.
+- **`tools/qf_audit.py`**: a source-tree inventory tool that lists post-quantum (ML-KEM, ML-DSA)
+  and classical primitives and writes a CycloneDX 1.5/1.6 CBOM.
 
 ```text
                      Client / Consumer
@@ -97,25 +58,39 @@ Outputs CycloneDX v1.5/1.6 CBOM and OPA compliance verdict in `qf-audit-output/`
   HMAC-SHA256(ss, label || ct)
 ```
 
-- **pqc-immune-daemon (`pqc-immune-daemon/`)**: Working Python supervisor prototype implementing the 3-state circuit breaker (`ACTIVE`, `QUARANTINE`, `RECOVERY`), OPA Rego policy membrane, and PID-tracked process supervision.
-- **Host Engine & IPC Server (`src/core/ipc_server.cpp`)**: Coordinates node communication over mTLS with single-frame QFXK framing.
-- **Declarative Policy Membrane (`sentinel/policies/`)**: Open Policy Agent (OPA) Rego policies enforcing cryptographic algorithm selection, TPM hardware attestation, and fail-closed isolation.
-- **Automated CBOM Auditor (`tools/qf_audit.py`)**: Cryptographic inventory tool inspecting source trees for post-quantum primitives (ML-KEM, ML-DSA) and flagging unapproved classical algorithms.
+---
+
+## Run it
+
+No cloud services are needed.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -q
+
+opa test pqc-immune-daemon/ -v
+opa test sentinel/policies/ -v
+
+python3 tools/qf_audit.py .   # CBOM and OPA verdict in qf-audit-output/
+```
 
 ---
 
-## Security Model & Invariants
+## Design rules
 
-1. **Fail-Closed Default**: Any condition, malformed frame, provider failure, or missing evidence immediately drops session state and rejects transaction flow (`0x7F` / quarantine).
-2. **Zero Cryptographic Theater**: No claims of FIPS 140-3 certification, full-wire PQ encryption, or quantum immunity.
-3. **Descriptor Write Sealing**: Binaries staged into memory via `memfd_create()` are sealed against modification before execution (`fexecve()`), closing the TOCTOU window.
-4. **Universal Invariant ($R \ge O$)**: System homeostasis and state preservation are strictly verified before mutating transactions.
+1. **Fail closed**: a malformed frame, provider failure or missing evidence drops the session or
+   quarantines, rather than continuing.
+2. **No overstated claims**: no FIPS 140-3 certification, no full-wire post-quantum encryption,
+   no quantum immunity, and no "formally verified" beyond the F* model named above.
 
 ---
 
-## Community & Governance
+## Community
 
-- **Contributing**: Please review [`CONTRIBUTING.md`](CONTRIBUTING.md) for environment setup, code style, and test requirements.
-- **Code of Conduct**: This project adheres to the Contributor Covenant v2.1. See [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
-- **Security Policy**: Follow instructions in [`SECURITY.md`](SECURITY.md) to report vulnerabilities privately via [GitHub Security Advisories](https://github.com/rahshaun44-byte/mycelium-public/security/advisories/new).
-- **Dual Licensing**: Apache-2.0 and MIT. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+- **Contributing**: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Code of Conduct**: Contributor Covenant v2.1, [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- **Security**: report privately as described in [`SECURITY.md`](SECURITY.md), or through
+  [GitHub Security Advisories](https://github.com/rahshaun44-byte/mycelium-public/security/advisories/new).
+- **License**: Apache-2.0 and MIT. See [`LICENSE`](LICENSE), [`LICENSE-MIT`](LICENSE-MIT) and [`NOTICE`](NOTICE).
