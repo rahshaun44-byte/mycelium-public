@@ -4,7 +4,7 @@
 
 ## 1. Overview & Operational Scope
 
-QuantumFlex is a post-quantum immune daemon and cryptographic control plane designed to secure distributed edge infrastructure, mobile enclaves, and workstation nodes against mathematical cryptanalysis, microarchitectural side-channels, and physical network perturbations.
+QuantumFlex is a research prototype: a crypto-agility daemon, OPA policy checks and a C++ evidence engine for a single host. It is an R&D baseline, not a security release, and makes no claim to secure any deployment. Reports about the code here are still welcome.
 
 This document formalizes the QuantumFlex threat model, approved cryptographic primitives, downgrade protection policies, and vulnerability disclosure mechanisms in alignment with G7 IAG / CISA guidance (September 2026) and NIST FIPS 203/204/205.
 

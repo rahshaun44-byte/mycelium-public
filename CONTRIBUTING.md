@@ -1,6 +1,6 @@
 # Contributing to Mycelium & pqc-immune-daemon
 
-Thank you for your interest in contributing to **Mycelium** and **pqc-immune-daemon**. This project is dedicated to building sovereign, formally verified post-quantum security membranes, descriptor-bound execution loaders, and declarative policy engines for the open-source commons, supported by the **NLnet Foundation / NGI Zero Restack Fund** (Grant Application `2026-11-4af`).
+Thank you for your interest in contributing to **Mycelium** and **pqc-immune-daemon**. This is a research prototype: a crypto-agility daemon, OPA policy checks and signed release provenance, published for study. It is an R&D baseline, not a security release; see the status note in the README.
 
 We welcome contributions from cryptographers, Linux systems programmers, formal verification researchers, and open-source advocates.
 
