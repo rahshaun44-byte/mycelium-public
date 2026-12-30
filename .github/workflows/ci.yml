@@ -58,7 +58,7 @@ jobs:
         run: |
           python3 tests/test_circle_usdc_settlement.py
 
-  tescarrier-mesh:
+  test-mobile-mesh:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
